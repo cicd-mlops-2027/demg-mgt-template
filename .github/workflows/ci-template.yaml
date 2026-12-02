@@ -62,10 +62,10 @@ jobs:
       ARM_USE_OIDC: true
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_wrapper: false
           terraform_version: ${{ inputs.terraform_cli_versions }}
@@ -134,7 +134,7 @@ jobs:
           Write-Host (ConvertTo-Json $items -Depth 10)
 
       - name: Publish Plan Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: 'plan_${{ inputs.name }}'
           path: ./tfplan.json
